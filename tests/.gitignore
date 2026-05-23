@@ -1,0 +1,7 @@
+coverage/
+TestResults/
+reports/
+*.trx
+*.coverage
+*.log
+

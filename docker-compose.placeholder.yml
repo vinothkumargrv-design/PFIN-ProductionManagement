@@ -1,0 +1,37 @@
+services:
+  pfin-sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: pfin-sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+      SA_PASSWORD: "${PFIN_SQLSERVER_SA_PASSWORD}"
+    ports:
+      - "1433:1433"
+
+  pfin-backend-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pfin-backend-api
+    env_file:
+      - ./backend/.env.example
+    depends_on:
+      - pfin-sqlserver
+
+  pfin-frontend-web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: pfin-frontend-web
+    env_file:
+      - ./frontend/.env.example
+
+  pfin-etl-worker:
+    build:
+      context: ./etl
+      dockerfile: Dockerfile
+    container_name: pfin-etl-worker
+    env_file:
+      - ./etl/.env.example
+

@@ -1,0 +1,9 @@
+services:
+  pfin-backend-api:
+    environment:
+      PFIN_LOGGING__LEVEL: Debug
+
+  pfin-frontend-web:
+    environment:
+      VITE_PFIN_LOG_LEVEL: debug
+

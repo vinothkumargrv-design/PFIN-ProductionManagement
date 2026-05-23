@@ -1,0 +1,10 @@
+*.bak
+*.trn
+*.mdf
+*.ldf
+*.ndf
+*.dacpac
+*.bacpac
+output/
+temp/
+
